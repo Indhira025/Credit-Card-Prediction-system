@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk Prediction | Smart Loan Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header h1 i {
+            margin-right: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Main Card */
+        .prediction-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 35px;
+            background: #f8f9fc;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .input-group-custom {
+            margin-bottom: 5px;
+        }
+
+        .input-group-custom label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .input-group-custom label i {
+            color: #667eea;
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-group-custom input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-group-custom input:hover {
+            border-color: #667eea;
+        }
+
+        /* Result Section */
+        .result-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 35px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100%;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .result-title i {
+            margin-right: 10px;
+        }
+
+        .prediction-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+        }
+
+        .prediction-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .prediction-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .prediction-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .badge-good {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-bad {
+            background: #ef4444;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Button Styles */
+        .btn-predict {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-predict:active {
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Placeholder */
+        .placeholder-content {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .placeholder-content i {
+            font-size: 4rem;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        .placeholder-content p {
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .form-section, .result-section {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-section, .result-section {
+                padding: 20px;
+            }
+
+            .prediction-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Tooltip */
+        .tooltip-icon {
+            cursor: help;
+            margin-left: 5px;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-credit-card"></i>
+                Credit Risk Analysis
+            </h1>
+            <p>Advanced machine learning model for predicting customer creditworthiness</p>
+        </div>
+
+        <div class="prediction-card">
+            <div class="row" style="display: flex; flex-wrap: wrap;">
+                <!-- Form Column -->
+                <div class="col-form" style="flex: 1.5; min-width: 300px;">
+                    <div class="form-section">
+                        <div class="form-title">
+                            <i class="fas fa-clipboard-list"></i> Applicant Information
+                        </div>
+
+                        <form method="post" id="predictionForm">
+                            <div class="form-grid">
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-chart-line"></i> Revolving Utilization Of Unsecured Lines
+                                    </label>
+                                    <input type="number" step="any" name="RevolvingUtilizationOfUnsecuredLines_trim"
+                                           placeholder="0.00 - 2.00" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-calendar-alt"></i> Age
+                                    </label>
+                                    <input type="number" step="any" name="Age" placeholder="18 - 100" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-credit-card"></i> Number Of Open Credit Lines And Loans
+                                    </label>
+                                    <input type="number" step="any" name="NumberOfOpenCreditLinesAndLoans"
+                                           placeholder="Number of credit lines" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-home"></i> Number Real Estate Loans Or Lines
+                                    </label>
+                                    <input type="number" step="any" name="NumberRealEstateLoansOrLines"
+                                           placeholder="Number of real estate loans" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-dollar-sign"></i> Monthly Income
+                                    </label>
+                                    <input type="number" step="any" name="MonthlyIncome_replaced"
+                                           placeholder="Monthly income" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-users"></i> Number Of Dependents
+                                    </label>
+                                    <input type="number" step="any" name="NumberOfDependents_replaced_trim"
+                                           placeholder="Number of dependents" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-venus-mars"></i> Gender (1=Male, 0=Female)
+                                    </label>
+                                    <input type="number" name="Gender_Male" placeholder="1 or 0" step="1" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-map-marker-alt"></i> Region_East
+                                    </label>
+                                    <input type="number" name="Region_East" placeholder="1 or 0" step="1" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-map-marker-alt"></i> Region_North
+                                    </label>
+                                    <input type="number" name="Region_North" placeholder="1 or 0" step="1" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-map-marker-alt"></i> Region_South
+                                    </label>
+                                    <input type="number" name="Region_South" placeholder="1 or 0" step="1" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-map-marker-alt"></i> Region_West
+                                    </label>
+                                    <input type="number" name="Region_West" placeholder="1 or 0" step="1" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-building"></i> Rented_OwnHouse_con
+                                    </label>
+                                    <input type="number" step="any" name="Rented_OwnHouse_con"
+                                           placeholder="Housing status code" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-briefcase"></i> Occupation_con
+                                    </label>
+                                    <input type="number" step="any" name="Occupation_con"
+                                           placeholder="Occupation code" required>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <label>
+                                        <i class="fas fa-graduation-cap"></i> Education_con
+                                    </label>
+                                    <input type="number" step="any" name="Education_con"
+                                           placeholder="Education code" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-predict">
+                                <i class="fas fa-chart-line"></i> Analyze Credit Risk
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Result Column -->
+                <div class="col-result" style="flex: 1; min-width: 300px;">
+                    <div class="result-section">
+                        <div class="result-title">
+                            <i class="fas fa-chart-pie"></i> Analysis Result
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="loading">
+                            <div class="spinner"></div>
+                            <p>Analyzing applicant data...</p>
+                        </div>
+
+                        <!-- Result Content -->
+                        <div id="resultContent">
+                            {% if prediction is not none %}
+                                <div class="prediction-box">
+                                    <div class="prediction-label">
+                                        <i class="fas fa-robot"></i> AI Prediction
+                                    </div>
+                                    <div class="prediction-value">
+                                        {{ prediction }}
+                                    </div>
+                                    <div>
+                                        {% if prediction == 'Good Customer' %}
+                                            <span class="prediction-badge badge-good">
+                                                <i class="fas fa-check-circle"></i> LOW RISK - APPROVED
+                                            </span>
+                                        {% elif prediction == 'Bad Customer' %}
+                                            <span class="prediction-badge badge-bad">
+                                                <i class="fas fa-exclamation-triangle"></i> HIGH RISK - REVIEW
+                                            </span>
+                                        {% else %}
+                                            <span class="prediction-badge" style="background: #6c757d;">
+                                                <i class="fas fa-clock"></i> PENDING REVIEW
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <div class="stat-label">
+                                            <i class="fas fa-chart-line"></i> Risk Level
+                                        </div>
+                                        <div class="stat-value">
+                                            {% if prediction == 'Good Customer' %}
+                                                Low
+                                            {% elif prediction == 'Bad Customer' %}
+                                                High
+                                            {% else %}
+                                                Pending
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-label">
+                                            <i class="fas fa-thumbs-up"></i> Recommendation
+                                        </div>
+                                        <div class="stat-value" style="font-size: 1rem;">
+                                            {% if prediction == 'Good Customer' %}
+                                                Approve Application
+                                            {% elif prediction == 'Bad Customer' %}
+                                                Further Review
+                                            {% else %}
+                                                Manual Review
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card" style="margin-top: 15px; background: rgba(255,255,255,0.08);">
+                                    <div class="stat-label">
+                                        <i class="fas fa-info-circle"></i> Assessment Note
+                                    </div>
+                                    <div style="font-size: 0.85rem; margin-top: 8px;">
+                                        {% if prediction == 'Good Customer' %}
+                                            This applicant demonstrates strong creditworthiness based on the provided financial metrics.
+                                        {% elif prediction == 'Bad Customer' %}
+                                            This applicant shows indicators of potential default risk. Additional verification recommended.
+                                        {% else %}
+                                            Please submit the form to get a credit risk assessment.
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="placeholder-content">
+                                    <i class="fas fa-chart-simple"></i>
+                                    <p>Enter applicant information and click "Analyze Credit Risk" to see the prediction result here</p>
+                                    <small style="opacity: 0.6;">Powered by Machine Learning</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                <i class="fas fa-shield-alt"></i> Secure & Confidential |
+                <i class="fas fa-chart-line"></i> AI-Powered Assessment |
+                <i class="fas fa-lock"></i> Data Protected
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add loading animation on form submit
+        const form = document.getElementById('predictionForm');
+        const loadingState = document.getElementById('loadingState');
+        const resultContent = document.getElementById('resultContent');
+
+        if (form) {
+            form.addEventListener('submit', function() {
+                // Show loading, hide result
+                if (loadingState && resultContent) {
+                    loadingState.style.display = 'block';
+                    resultContent.style.display = 'none';
+                }
+            });
+        }
+
+        // Input validation and formatting
+        const numberInputs = document.querySelectorAll('input[type="number"]');
+        numberInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                // For binary fields (0/1), clamp values
+                const binaryFields = ['Gender_Male', 'Region_East', 'Region_North', 'Region_South', 'Region_West'];
+                if (binaryFields.includes(this.name)) {
+                    let val = parseInt(this.value);
+                    if (isNaN(val)) val = 0;
+                    if (val < 0) this.value = 0;
+                    if (val > 1) this.value = 1;
+                }
+
+                // For utilization ratio, limit to reasonable range
+                if (this.name === 'RevolvingUtilizationOfUnsecuredLines_trim') {
+                    let val = parseFloat(this.value);
+                    if (val < 0) this.value = 0;
+                    if (val > 2) this.value = 2;
+                }
+
+                // For age, limit to reasonable range
+                if (this.name === 'Age') {
+                    let val = parseInt(this.value);
+                    if (val < 18) this.value = 18;
+                    if (val > 100) this.value = 100;
+                }
+            });
+        });
+
+        // Add visual feedback for form inputs
+        const inputs = document.querySelectorAll('.input-group-custom input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateX(5px)';
+                this.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
